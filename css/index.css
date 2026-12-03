@@ -1,0 +1,144 @@
+:root {
+            --primary-blue: rgb(0, 4, 216);
+            --primary-green: rgb(82, 171, 183);
+            --cyan: rgb(0, 167, 245);
+            --light-text: #f8f9fa;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --error-red: #e74c3c;
+            --banned-bg: #fff5f5;
+            --banned-border: #fed7d7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 4, 216, 0.2);
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--cyan));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #0026ff, #00aaff);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: var(--banned-bg);
+            border: 1px solid var(--banned-border);
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .banned-message {
+            color: var(--error-red);
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            background-color: var(--banned-bg);
+            border: 2px solid var(--banned-border);
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .banned-message i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #333;
+        }
+
+        .register-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .support-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .support-link a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .support-link a:hover {
+            text-decoration: underline;
+        }

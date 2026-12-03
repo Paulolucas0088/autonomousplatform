@@ -1,0 +1,106 @@
+ :root {
+            --primary-blue: rgb(0, 4, 216);
+            --secondary-blue: #90e0ef;
+            --light-blue: #caf0f8;
+            --primary-green: rgb(82, 171, 183);
+            --secondary-green: rgb(255, 255, 255);
+            --cyan: rgb(0, 167, 245);
+            --dark-text: #2b2d42;
+            --light-text: #f8f9fa;
+            --gray-bg: #f1faee;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: rgb(248, 244, 244);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        /* Modal Style */
+        .modal {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .modal p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 10px;
+            font-size: 1rem;
+        }
+
+        .btn-sim {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        .btn-sim:hover {
+            background-color: #429d6d;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-nao {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-nao:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }

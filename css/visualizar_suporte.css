@@ -1,0 +1,102 @@
+:root {
+            --primary-blue: rgb(0, 4, 216);
+            --secondary-blue: #90e0ef;
+            --light-blue: #caf0f8;
+            --primary-green: rgb(82, 171, 183);
+            --dark-text: #2b2d42;
+            --light-text: #f8f9fa;
+            --gray-bg: #f1faee;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background-color: rgb(248, 244, 244);
+            color: var(--dark-text);
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-message {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            color: #2e7d32;
+        }
+
+        .error-message {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background-color: #ffebee;
+            border-radius: 8px;
+            color: #c62828;
+        }
+
+        .message-details {
+            background-color: var(--gray-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            width: 120px;
+            color: var(--primary-blue);
+        }
+
+        .detail-value {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-back {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #005fa3;
+            transform: translateY(-2px);
+        }
+
+        .btn-center {
+            display: flex;
+            justify-content: center;
+        }

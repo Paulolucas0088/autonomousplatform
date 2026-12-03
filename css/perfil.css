@@ -1,0 +1,674 @@
+  :root {
+        --primary-blue: rgb(0, 4, 216);
+        --secondary-blue: #90e0ef;
+        --light-blue: #caf0f8;
+        --primary-green: rgb(82, 171, 183);
+        --secondary-green: rgb(255, 255, 255);
+        --cyan: rgb(0, 167, 245);
+        --dark-text: #2b2d42;
+        --light-text: #f8f9fa;
+        --gray-bg: #f1faee;
+        --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+        background-color: rgb(248, 244, 244);
+        color: var(--dark-text);
+        line-height: 1.6;
+    }
+
+    /* Header - Mantido igual ao home.php */
+    .app-header {
+        background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+        color: white;
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 10;
+    }
+
+    .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .welcome-message {
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    /* Header Menu - Mantido igual ao home.php */
+    .header-menu {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin-left: 1rem;
+    }
+
+    .header-menu a {
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: background-color 0.2s ease;
+    }
+
+    .header-menu a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Container - Mantido igual ao home.php */
+    .main-container {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        max-width: 1200px;
+        margin: 2rem auto;
+        gap: 2rem;
+    }
+
+    /* Sidebar - Mantido igual ao home.php */
+    .sidebar {
+        order: -1;
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        height: fit-content;
+        position: sticky;
+        top: 2rem;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+    }
+
+    .sidebar-menu li {
+        margin-bottom: 0.75rem;
+    }
+
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        color: var(--dark-text);
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+        background-color: var(--light-blue);
+        color: var(--primary-blue);
+    }
+
+    .sidebar-menu i {
+        font-size: 1.1rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    /* Content Area - Ajustado para seguir o estilo do home.php */
+    .content-area {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* Profile Container */
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    /* Profile Header */
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Buttons - Estilo similar ao home.php */
+   .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+    }
+    
+    .edit-profile-btn {
+        background-color: var(--primary-blue);
+        color: white;
+    }
+
+    
+    .voltar-btn {
+        background-color: white;
+        color: white;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* Botão no empty-profile */
+/* Botão Editar Perfil */
+.edit-profile-btn {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--card-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.edit-profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+}
+
+
+/* Botão Denunciar Perfil */
+.denunciar-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--card-shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.denunciar-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+}
+
+/* Container dos botões */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+/* Para quando não há perfil configurado */
+.empty-profile .btn {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--card-shadow);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.empty-profile .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, var(--primary-green), var(--primary-blue));
+}
+
+
+    /* Profile Sections */
+    section {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    section h2 {
+        color: var(--primary-blue);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Profile Info */
+    .profile-info {
+        display: flex;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: var(--dark-text);
+        width: 200px;
+    }
+
+    .info-value {
+        flex: 1;
+        color: #555;
+    }
+
+    /* Empty Profile */
+    .empty-profile {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+    }
+
+    /* Success Message - Estilo similar ao home.php */
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        animation: fadeIn 0.5s ease forwards;
+    }
+
+    .voltar-btn img {
+        width: 40px;
+        height: 40px;
+    }
+/* Rating Styles */
+.rating-summary {
+    margin-bottom: 2rem;
+}
+
+.average-rating {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.average-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+
+.stars {
+    color: #FFD700;
+    font-size: 1.5rem;
+}
+
+.total-ratings {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.rating-form {
+    background-color: var(--gray-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.rating-form h3 {
+    margin-bottom: 1rem;
+    color: var(--dark-text);
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    color: #ddd;
+    font-size: 1.5rem;
+    padding: 0 0.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.star-rating input:checked ~ label,
+.star-rating input:hover ~ label {
+    color: #FFD700;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFD700;
+}
+
+.rating-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 80px;
+    margin-bottom: 1rem;
+    font-family: inherit;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.review {
+    background-color: var(--gray-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.reviewer {
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+.review-stars {
+    color: #FFD700;
+}
+
+.review-date {
+    color: #666;
+    font-size: 0.9rem;
+    margin-left: auto;
+}
+
+.review-comment {
+    padding-top: 0.5rem;
+    color: #333;
+    line-height: 1.5;
+}
+   .delete-review-form {
+    display: inline;
+    margin-left: 10px;
+}
+
+.delete-review-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.delete-review-btn:hover {
+    color: #a71d2a;
+}
+
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    position: relative;
+}
+.delete-review-form {
+    display: inline;
+    margin-left: 10px;
+}
+
+.delete-review-btn {
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.delete-review-btn:hover {
+    background: #cc0000;
+    transform: translateY(-1px);
+}
+
+.delete-review-btn i {
+    font-size: 0.8rem;
+}
+/* Botão de Denúncia */
+.denunciar-btn {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    margin-left: 1rem;
+}
+
+.denunciar-btn:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}
+
+/* Modal de Denúncia */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* Formulário de Denúncia */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark-text);
+}
+
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.btn-cancelar {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancelar:hover {
+    background-color: #5a6268;
+}
+
+.btn-denunciar {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-denunciar:hover {
+    background-color: #c82333;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #f5c6cb;
+}
+
+    /* Animations - Igual ao home.php */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive - Igual ao home.php */
+    @media (max-width: 992px) {
+        .main-container {
+            grid-template-columns: 1fr;
+            padding: 0 1rem;
+        }
+        
+        .sidebar {
+            position: static;
+        }
+    }
+    .profile-photo-container {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 1rem;
+    border: 3px solid var(--primary-blue);
+    box-shadow: var(--card-shadow);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-iniciais {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+}
+
