@@ -1,0 +1,66 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const addBtn = document.getElementById('addBtn');
+    const adForm = document.getElementById('adForm');
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsBox = document.getElementById('suggestions');
+    const ads = document.querySelectorAll('.ad-card');
+
+    addBtn.addEventListener('click', () => {
+        adForm.style.display = adForm.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Sugestões
+    searchInput.addEventListener('input', async () => {
+        const query = searchInput.value.trim();
+        if (query.length === 0) {
+            suggestionsBox.style.display = 'none';
+            ads.forEach(ad => ad.style.display = '');
+            return;
+        }
+
+        const res = await fetch(`search_suggestions.php?q=${encodeURIComponent(query)}`);
+        const suggestions = await res.json();
+
+        suggestionsBox.innerHTML = '';
+        suggestions.forEach(s => {
+            const li = document.createElement('li');
+            li.textContent = s;
+            li.style.padding = '10px';
+            li.style.cursor = 'pointer';
+            li.addEventListener('click', () => {
+                searchInput.value = s;
+                filterAds(s);
+                suggestionsBox.style.display = 'none';
+            });
+            suggestionsBox.appendChild(li);
+        });
+
+        suggestionsBox.style.display = suggestions.length ? 'block' : 'none';
+
+        // Filtrar enquanto digita
+        filterAds(query);
+    });
+
+    function filterAds(query) {
+        ads.forEach(ad => {
+            const content = ad.textContent.toLowerCase();
+            ad.style.display = content.includes(query.toLowerCase()) ? '' : 'none';
+        });
+    }
+// Validação do formulário
+document.getElementById('adForm').addEventListener('submit', function(e) {
+    const linkInput = this.querySelector('input[name="link"]');
+    if (linkInput.value && !linkInput.value.match(/^https?:\/\//)) {
+        alert('Por favor, insira um link válido começando com http:// ou https://');
+        e.preventDefault();
+        return false;
+    }
+    return true;
+});
+    // Fechar sugestões se clicar fora
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+            suggestionsBox.style.display = 'none';
+        }
+    });
+});
